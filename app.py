@@ -31,6 +31,8 @@ inventory = [
 
 app = Flask(__name__)
 
+#This are the routes
+
 @app.route('/inventory', methods=['GET'])
 def get_inventory():
     """Fetch all inventory items."""
@@ -38,7 +40,11 @@ def get_inventory():
 
 @app.route('/inventory/<int:id>', methods=['GET'])
 def get_item(id):
-    """Fetch a single inventory item by ID."""
+
+
+    """Fetching one item by ID."""
+
+    
     item = next((i for i in inventory if i['id'] == id), None)
     if item:
         return jsonify(item)
@@ -74,10 +80,15 @@ def update_item(id):
     item.update(data)
     return jsonify(item)
 
+
+
+
 @app.route('/inventory/<int:id>', methods=['DELETE'])
 def delete_item(id):
-    """Delete an inventory item by ID."""
-    global inventory
+    
+
+
+    global inventory 
     item = next((i for i in inventory if i['id'] == id), None)
     if not item:
         return jsonify({'error': 'Item not found'}), 404
@@ -86,14 +97,13 @@ def delete_item(id):
 
 @app.route('/fetch/<barcode>', methods=['GET'])
 def fetch_item(barcode):
-    """Fetch product details from OpenFoodFacts API by barcode."""
+    """Fetch product details from the OpenFoodFacts API by barcode."""
     product = fetch_product(barcode)
     if product:
         return jsonify(product)
     return jsonify({'error': 'Product not found'}), 404
 
 def fetch_product(barcode):
-    """Helper function to fetch product from OpenFoodFacts API."""
     url = f'https://world.openfoodfacts.org/api/v0/product/{barcode}.json'
     try:
         response = requests.get(url, timeout=10)

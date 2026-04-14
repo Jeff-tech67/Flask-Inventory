@@ -11,13 +11,9 @@ A simple inventory management system built with Flask, featuring CRUD operations
 
 ## Installation
 
-1. Clone the repository:
-   ```
-   git clone <repository-url>
-   cd flask-inventory-system
-   ```
 
-2. Install dependencies:
+
+1. Install dependencies:
    ```
    pip install -r requirements.txt
    ```
@@ -31,6 +27,15 @@ Start the Flask development server:
 python app.py
 ```
 The API will be available at `http://localhost:5000`.
+
+
+
+
+by the way open a different terminal after running this above
+
+
+
+
 
 ### API Endpoints
 
@@ -56,16 +61,18 @@ python cli.py find 1234567890123
 
 ### Running Tests
 
-Run the unit tests:
+Run the test on the terminal:
 ```
 pytest
 ```
 
 ## Project Structure
 
+you can write test but it has to be donloaded on your pc
+
 - `app.py` - Main Flask application
 - `cli.py` - CLI interface
-- `tests/test_app.py` - Unit tests
+- `tests/test_app.py` - tests
 - `requirements.txt` - Python dependencies
 - `README.md` - This file
 
@@ -73,6 +80,3 @@ pytest
 
 The system integrates with the OpenFoodFacts API to fetch product details by barcode. The `/fetch/<barcode>` endpoint queries `https://world.openfoodfacts.org/api/v0/product/{barcode}.json`.
 
-## License
-
-This project is open source.
